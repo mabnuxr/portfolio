@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scalekit — Case Study — Mihir Abnave</title>
+<title>Scalekit: making agent auth legible — Mihir Abnave</title>
+<meta name="description" content="Founding designer at Scalekit: SSO, provisioning and auth for AI agents, plus the design system behind it.">
 <script>
 (function () {
   try {
@@ -158,6 +159,21 @@
     .back-link { margin: 3.5rem 0 2rem; }
     footer { flex-direction: column; gap: 0.4rem; }
   }
+
+  /* --- FIGURES --- */
+  .cs-fig { margin: 1.75rem 0 0; }
+  .cs-fig img { width: 100%; display: block; border: 1px solid var(--border); border-radius: 4px; }
+  .cs-fig figcaption { color: var(--muted); font-size: 13px; margin-top: 0.6rem; max-width: 620px; }
+  .cs-decisions { list-style: none; counter-reset: d; display: flex; flex-direction: column; gap: 1.1rem; max-width: 620px; }
+  .cs-decisions li { counter-increment: d; padding-left: 2rem; position: relative; color: var(--muted); }
+  .cs-decisions li::before { content: "0" counter(d); position: absolute; left: 0; color: var(--text); font-size: 13px; top: 0.15rem; }
+  .cs-decisions strong { color: var(--text); font-weight: 700; }
+  .cs-facts { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-top: 1.25rem; font-size: 13px; color: var(--muted); }
+  .cs-facts b { color: var(--text); font-weight: 400; }
+  .cs-cta a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .cs-cta a:hover { color: var(--muted); }
+  .cs-type { border: 1px solid var(--border); border-radius: 4px; background: var(--surface); padding: 1.25rem; font-size: 13px; line-height: 1.7; color: var(--muted); margin-top: 1.75rem; }
+  .cs-type .k { color: var(--text); }
 </style>
 </head>
 <body>
@@ -169,53 +185,45 @@
   <a class="back-link" href="../index.html">← Back to home</a>
 
   <header class="cs-head">
-    <div class="cs-eyebrow">Case Study</div>
-    <h1 class="cs-title">Scalekit</h1>
-    <p class="cs-role">Founding Designer</p>
-    <p class="cs-dek">Agent auth infrastructure, from the ground up.</p>
-    <a class="cs-live-link" href="https://scalekit.com" target="_blank" rel="noopener">scalekit.com ↗</a>
+    <div class="cs-eyebrow">Case study · glimpse</div>
+    <h1 class="cs-title">Making agent auth legible</h1>
+    <p class="cs-role">Scalekit · Founding designer · 2024–2026</p>
+    <p class="cs-dek">Scalekit gives developers the auth layer for B2B apps and AI agents: SSO, user provisioning, and tokens that say who an agent is acting for and with what access. I was its first designer.</p>
+    <div class="cs-facts">
+      <span><b>Role</b> Founding designer, PM/design hybrid</span>
+      <span><b>Worked with</b> Founders, engineering, GTM</span>
+      <span><b>Output</b> Product surfaces, design system</span>
+    </div>
   </header>
 
   <section>
-    <h2 class="label">Context</h2>
-    <p>Scalekit is a developer platform providing auth infrastructure for teams building AI agents and MCP integrations — SSO, SCIM provisioning, and OAuth 2.0 token lifecycle management, aimed at making agent identity and access as rigorous as human identity and access.</p>
-    <p style="margin-top: 0.9rem;">I joined as the founding designer, drawn to the 0-to-1 scope of shaping a product's entire design language and system from scratch rather than joining an established team. There was no existing design system and no prior product to inherit — the product, the component library, and the design practice were all built in parallel.</p>
+    <h2 class="label">The problem</h2>
+    <p>AI agents now read data and take actions on someone's behalf, but most auth was built for humans logging in. Developers needed to understand, at every step, who or what was acting and with what scope. Their customers' IT admins needed SSO and provisioning they could set up without a support call.</p>
+    <!-- Replace with a real screen: <figure class="cs-fig"><img src="../assets/scalekit/....jpg" alt="..."><figcaption>...</figcaption></figure> -->
+    <div class="cs-type" aria-hidden="true">
+      <div><span class="k">agent</span>     support-bot@acme</div>
+      <div><span class="k">on behalf</span> priya@acme.com</div>
+      <div><span class="k">scopes</span>    calendar.read · crm.write</div>
+      <div><span class="k">expires</span>   in 59 min</div>
+    </div>
   </section>
 
   <section>
-    <h2 class="label">The Problem</h2>
-    <p>AI agents were becoming first-class actors inside enterprise software — reading data, calling APIs, taking actions on a human's behalf — but most auth systems still modeled identity as strictly human. The design challenge was to make agent authentication feel as legible and trustworthy as human authentication: SSO and provisioning flows that developers could reason about, and a token lifecycle model that made it clear who — or what — was acting, and with what scope of access, at every step.</p>
+    <h2 class="label">What I shaped</h2>
+    <ol class="cs-decisions">
+      <li><strong>Setup an admin can finish alone.</strong> SSO and provisioning flows that walk an IT admin through their own identity provider, so a developer's customer can connect without a call.</li>
+      <li><strong>Agent auth that reads like a sentence.</strong> Token and connection screens built around who is acting, for whom, with what access, and until when.</li>
+      <li><strong>Primitives first.</strong> With no design system and the product being built at the same time, I defined components, patterns and terms first, then applied them as each new surface shipped. That became the component library behind every product screen.</li>
+    </ol>
   </section>
 
   <section>
-    <h2 class="label">What I Owned</h2>
-    <ul class="cs-list">
-      <li>SAML/OIDC-based SSO flows</li>
-      <li>SCIM provisioning flows</li>
-      <li>OAuth 2.0 token lifecycle interfaces</li>
-      <li>MCP gateway tooling</li>
-      <li>Agent Auth quickstart, with AI-assisted setup paths for Claude Code, Cursor, and GitHub Copilot</li>
-      <li>The Figma component library used across every product surface</li>
-    </ul>
+    <h2 class="label">Where it landed</h2>
+    <p>The admin portal, SSO and provisioning setup, and the Agent Auth quickstart, including setup paths for Claude Code, Cursor and GitHub Copilot, all shipped on the system I built.</p>
   </section>
 
-  <section>
-    <h2 class="label">Approach</h2>
-    <p>Operating as a PM/design hybrid, I split time between strategy, research, and hands-on interaction and system design, working directly with engineering and GTM. Because the product and the design system were being built simultaneously, most of the work was defining primitives first — components, patterns, and terminology — then applying them consistently as new surfaces came online: SSO setup, token management, the agent auth quickstart.</p>
-  </section>
-
-  <section>
-    <h2 class="label">Why It Matters</h2>
-    <p>This is the clearest expression of my broader thesis: as software increasingly acts on our behalf, the permission and trust boundary between a human and the AI agents operating for them has to be designed deliberately, not bolted on. Scalekit's auth infrastructure is literally that boundary — who an agent is, what it's allowed to do, and how a human stays in control of that delegation.</p>
-  </section>
-
-  <section>
-    <h2 class="label">Tools</h2>
-    <p class="cs-tags">Figma · Design Systems · SAML/OIDC · SCIM · OAuth 2.0 · MCP</p>
-  </section>
-
-  <section class="cs-nda">
-    <p>Specifics beyond what's here are under NDA — happy to walk through the details in a conversation.</p>
+  <section class="cs-cta">
+    <p>This is a short version. I'm happy to walk you through the details on a call. <a href="mailto:mabnuxr@gmail.com?subject=Scalekit%20case%20study">Ask for the full project</a>, or see the product at <a href="https://scalekit.com" target="_blank" rel="noopener">scalekit.com ↗</a>.</p>
   </section>
 
 </main>
