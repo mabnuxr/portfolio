@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mihir Abnave — Product Designer</title>
+<title>Mihir Abnave — Product designer for AI agents</title>
+<meta name="description" content="Mihir Abnave designs the trust layer between people and AI agents: identity, permissions and control. Independent product design, audits and fractional design leadership.">
+<meta property="og:title" content="Mihir Abnave — Product designer for AI agents">
+<meta property="og:description" content="I design the trust layer between people and AI agents. Taking on independent work: agent UX audits, design sprints and fractional design leadership.">
+<meta property="og:image" content="https://mabnuxr.github.io/portfolio/assets/von/team-inspection.jpg">
+<meta property="og:type" content="website">
 <script>
 (function () {
   try {
@@ -281,6 +286,53 @@
     .work-list { grid-template-columns: 1fr; gap: 2.5rem; }
     footer { flex-direction: column; gap: 0.4rem; }
   }
+
+  /* --- HERO --- */
+  .hero-line { font-size: 19px; line-height: 1.55; color: var(--text); max-width: 620px; }
+  .hero-line + .intro-line { margin-top: 1.25rem; }
+  .intro-line.muted { color: var(--muted); }
+  .status {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    margin-bottom: 1.75rem; font-size: 13px; color: var(--muted);
+  }
+  .status::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,0.18);
+  }
+  .section-note { color: var(--muted); margin: -0.75rem 0 1.5rem; max-width: 560px; font-size: 14px; }
+
+  /* --- WORK: colour on hover, typographic card for Scalekit --- */
+  .work-image.screen img { object-position: top left; }
+  .work-hit:hover .work-image.screen img { filter: none; }
+  .work-image.type {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1.25rem; border: 1px solid var(--border);
+    font-size: 12.5px; line-height: 1.65; color: var(--muted);
+  }
+  .work-image.type .k { color: var(--text); }
+  .work-image.type .c { opacity: 0.6; }
+
+  /* --- OFFER --- */
+  .offer-list { display: flex; flex-direction: column; }
+  .offer { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--border); }
+  .offer:last-child { border-bottom: 1px solid var(--border); }
+  .offer-name { font-weight: 700; }
+  .offer-meta { color: var(--muted); font-size: 13px; }
+  .offer-desc { color: var(--muted); font-size: 14px; }
+
+  /* --- DOORS --- */
+  .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .door { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; background: var(--surface); }
+  .door h3 { font-size: 15px; margin-bottom: 0.6rem; }
+  .door p { color: var(--muted); font-size: 14px; }
+  .door a { display: inline-block; margin-top: 0.9rem; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+  .door a:hover { color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .hero-line { font-size: 17px; }
+    .offer { grid-template-columns: 1fr; gap: 0.35rem; }
+    .doors { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -293,20 +345,79 @@
 
 <main>
 
-  <!-- INTRO -->
+  <!-- HERO -->
   <section id="home">
     <img class="profile-photo" src="profile.jpg" alt="Mihir Abnave" width="100" height="100">
-    <p class="intro-line"><strong>Mihir Abnave</strong> is a product designer based in Bengaluru, with an HCI research background.</p>
-    <p class="intro-line">~10 years across every stage — 0 to 1, 1 to 10, 10 to 100.<br>Most recently: founding designer at an AI auth company, then permissions design for an agentic RevOps platform.</p>
+    <p class="status">Available for new work</p>
+    <p class="hero-line">I design the trust layer between people and AI agents: who an agent is, what it's allowed to do, and how a person stays in control.</p>
+    <p class="intro-line muted">I'm Mihir, a product designer in Bengaluru with ten years across startups and enterprise. Most recently I was founding designer at Scalekit, building auth for AI agents, and then designed permissions for VON, an AI agent for revenue teams.</p>
     <div class="intro-links">
-      <a href="mailto:mabnuxr@gmail.com">mabnuxr@gmail.com</a>
-      <a href="https://linkedin.com/in/mihirabn" target="_blank">LinkedIn ↗</a>
+      <a href="#offer">Work with me</a>
+      <a href="#contact">Hiring a design lead?</a>
+      <a href="https://linkedin.com/in/mihirabn" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section id="work" class="reveal">
+    <h2 class="label">Selected work</h2>
+
+    <div class="work-list">
+      <div class="work-column">
+        <a class="work-hit" href="work/von.html">
+          <p class="work-caption"><span class="work-date">2026 —</span> VON. Permissions for an AI agent, set up by talking to it.</p>
+        </a>
+        <p class="work-tags">Access control · Conversational UX · Prototyping</p>
+        <a class="work-hit" href="work/von.html">
+          <div class="work-image screen"><img src="assets/von/team-inspection.jpg" alt="VON prototype: chat with the agent beside a team's permissions panel" loading="lazy"></div>
+          <span class="work-cta">See the glimpse →</span>
+        </a>
+      </div>
+
+      <div class="work-column">
+        <a class="work-hit" href="work/scalekit.html">
+          <p class="work-caption"><span class="work-date">2024 —</span> Scalekit. Founding designer for auth infrastructure built for AI agents.</p>
+        </a>
+        <p class="work-tags">SSO · SCIM · Agent auth · Design system</p>
+        <a class="work-hit" href="work/scalekit.html">
+          <!-- Swap for a real product screen when ready: <div class="work-image screen"><img src="assets/scalekit/....jpg" alt="..."></div> -->
+          <div class="work-image type" aria-hidden="true">
+            <span class="c"># who is acting, and with what access?</span>
+            <span><span class="k">agent</span>    support-bot@acme</span>
+            <span><span class="k">on behalf</span> priya@acme.com</span>
+            <span><span class="k">scopes</span>   calendar.read  crm.write</span>
+            <span><span class="k">expires</span>  in 59 min</span>
+          </div>
+          <span class="work-cta">See the glimpse →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section id="offer" class="reveal">
+    <h2 class="label">Work with me</h2>
+    <p class="section-note">For teams shipping AI agents into products where trust, access and control matter.</p>
+    <div class="offer-list">
+      <div class="offer">
+        <div><p class="offer-name">Agent UX audit</p><p class="offer-meta">1–2 weeks · fixed fee</p></div>
+        <p class="offer-desc">A close review of how your product sets up agents, asks for access, shows what the agent did and lets people undo it. You get a prioritised list of fixes and sketches for the biggest ones.</p>
+      </div>
+      <div class="offer">
+        <div><p class="offer-name">Design sprint</p><p class="offer-meta">4–6 weeks</p></div>
+        <p class="offer-desc">One hard problem, such as permissions, onboarding or agent setup, taken from a blank page to a tested prototype and a spec your engineers can build from.</p>
+      </div>
+      <div class="offer">
+        <div><p class="offer-name">Fractional design lead</p><p class="offer-meta">2–3 days a week</p></div>
+        <p class="offer-desc">Design ownership for an early team that needs senior judgment before it needs a full-time hire: product direction, the design system and the hands-on work.</p>
+      </div>
     </div>
   </section>
 
   <!-- EXPERIENCE -->
   <section id="experience" class="reveal">
     <h2 class="label">Experience</h2>
+    <p class="section-note">Ten years, from HCI research in the US to founding designer in Bengaluru.</p>
     <div class="exp-list">
 
       <div class="exp-item">
@@ -341,7 +452,7 @@
         </button>
         <div class="exp-panel">
           <div class="exp-panel-inner">
-            <p class="exp-desc">Designed the full access and permissions model for an AI-native RevOps platform — roles, license tiers, and integration scoping.</p>
+            <p class="exp-desc">Designed the permissions model for VON, an AI agent for revenue teams: roles, data scope and sharing, set up through conversation with the agent.</p>
           </div>
         </div>
       </div>
@@ -439,48 +550,29 @@
     </div>
   </section>
 
-  <!-- SELECTED WORK -->
-  <section id="work" class="reveal">
-    <h2 class="label">Selected Work</h2>
-
-    <div class="work-list">
-      <div class="work-column">
-        <a class="work-hit" href="work/scalekit.html">
-          <p class="work-caption"><span class="work-date">2024 —</span> Founding Designer, Scalekit. Agent auth infrastructure, from the ground up.</p>
-        </a>
-        <p class="work-tags">Figma · SAML/OIDC · OAuth 2.0 · MCP</p>
-        <a class="work-hit" href="work/scalekit.html">
-          <div class="work-image"><!-- Placeholder photo (Unsplash) — replace with a real product screenshot/mockup when ready -->
-            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&q=80&auto=format&fit=crop" alt="" loading="lazy"></div>
-          <span class="work-cta">Full case study →</span>
-        </a>
-      </div>
-
-      <div class="work-column">
-        <a class="work-hit" href="work/von.html">
-          <p class="work-caption"><span class="work-date">2026 —</span> Contract Product Designer, VON (Rattle Software). Access control for an AI-native RevOps platform.</p>
-        </a>
-        <p class="work-tags">Figma · Storybook · Tailwind · shadcn/ui</p>
-        <a class="work-hit" href="work/von.html">
-          <div class="work-image"><!-- Placeholder photo (Unsplash) — replace with a real product screenshot/mockup when ready -->
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80&auto=format&fit=crop" alt="" loading="lazy"></div>
-          <span class="work-cta">Full case study →</span>
-        </a>
-      </div>
-    </div>
-  </section>
 
   <!-- CONTACT -->
   <section id="contact" class="reveal">
-    <h2 class="label">Contact</h2>
-    <p>Open to principal and staff-level design roles where ownership meets product thinking. Reach me at <a href="mailto:mabnuxr@gmail.com">mabnuxr@gmail.com</a>, <a href="tel:+917709764447">+91 7709764447</a>, or on <a href="https://linkedin.com/in/mihirabn" target="_blank">LinkedIn ↗</a>.</p>
+    <h2 class="label">Get in touch</h2>
+    <div class="doors">
+      <div class="door">
+        <h3>Have a project?</h3>
+        <p>Send a couple of lines about your product and what feels stuck.</p>
+        <a href="mailto:mabnuxr@gmail.com?subject=Project%20enquiry">Email me</a>
+      </div>
+      <div class="door">
+        <h3>Hiring a design lead?</h3>
+        <p>I'm also open to senior and Head of Design roles at AI-native teams. Happy to share my résumé and walk through detailed case studies.</p>
+        <a href="mailto:mabnuxr@gmail.com?subject=Design%20lead%20role">Ask for my résumé</a>
+      </div>
+    </div>
   </section>
 
 </main>
 
 <footer>
   <div style="max-width:760px; margin:0 auto; width:100%; display:flex; justify-content:space-between; padding:0 1.5rem;">
-    <p>© 2026 Mihir Abnave</p>
+    <p>© 2026 Mihir Abnave · <a href="https://linkedin.com/in/mihirabn" target="_blank" rel="noopener">LinkedIn</a></p>
     <p>Bengaluru, India</p>
   </div>
 </footer>

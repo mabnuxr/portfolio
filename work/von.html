@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VON — Case Study — Mihir Abnave</title>
+<title>VON: permissions you don't have to learn — Mihir Abnave</title>
+<meta name="description" content="How I designed access control for VON, an AI agent for revenue teams: the agent drafts, a person approves.">
 <script>
 (function () {
   try {
@@ -158,6 +159,21 @@
     .back-link { margin: 3.5rem 0 2rem; }
     footer { flex-direction: column; gap: 0.4rem; }
   }
+
+  /* --- FIGURES --- */
+  .cs-fig { margin: 1.75rem 0 0; }
+  .cs-fig img { width: 100%; display: block; border: 1px solid var(--border); border-radius: 4px; }
+  .cs-fig figcaption { color: var(--muted); font-size: 13px; margin-top: 0.6rem; max-width: 620px; }
+  .cs-decisions { list-style: none; counter-reset: d; display: flex; flex-direction: column; gap: 1.1rem; max-width: 620px; }
+  .cs-decisions li { counter-increment: d; padding-left: 2rem; position: relative; color: var(--muted); }
+  .cs-decisions li::before { content: "0" counter(d); position: absolute; left: 0; color: var(--text); font-size: 13px; top: 0.15rem; }
+  .cs-decisions strong { color: var(--text); font-weight: 700; }
+  .cs-facts { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-top: 1.25rem; font-size: 13px; color: var(--muted); }
+  .cs-facts b { color: var(--text); font-weight: 400; }
+  .cs-cta a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .cs-cta a:hover { color: var(--muted); }
+  .cs-type { border: 1px solid var(--border); border-radius: 4px; background: var(--surface); padding: 1.25rem; font-size: 13px; line-height: 1.7; color: var(--muted); margin-top: 1.75rem; }
+  .cs-type .k { color: var(--text); }
 </style>
 </head>
 <body>
@@ -169,52 +185,55 @@
   <a class="back-link" href="../index.html">← Back to home</a>
 
   <header class="cs-head">
-    <div class="cs-eyebrow">Case Study</div>
-    <h1 class="cs-title">VON</h1>
-    <p class="cs-role">Contract Product Designer</p>
-    <p class="cs-dek">Access control for an AI-native RevOps platform.</p>
-    <a class="cs-live-link" href="https://vonlabs.ai" target="_blank" rel="noopener">vonlabs.ai ↗</a>
+    <div class="cs-eyebrow">Case study · glimpse</div>
+    <h1 class="cs-title">Permissions you don't have to learn</h1>
+    <p class="cs-role">VON · Contract product designer · May–June 2026</p>
+    <p class="cs-dek">VON is an AI agent for revenue teams. I designed how an admin decides who can see and do what, by talking to the agent instead of filling in a permissions matrix.</p>
+    <div class="cs-facts">
+      <span><b>Role</b> Sole designer on access control</span>
+      <span><b>Worked with</b> Head of Engineering, product, sales</span>
+      <span><b>Output</b> Model, 26 prototype scenarios, spec</span>
+    </div>
   </header>
 
   <section>
-    <h2 class="label">Context</h2>
-    <p>VON lets revenue teams query CRM data, calls, and pipeline in natural language — an AI-native platform built on Claude Code and MCP-native throughout. VON's platform was built on top of Scalekit's auth infrastructure, which I had designed, and that connection is part of why I was brought in: to solve the platform's access-control gap.</p>
-    <p style="margin-top: 0.9rem;">Unlike Scalekit, this wasn't a 0-to-1 project. VON already had a live product and an existing (if minimal) permissions system I had to design around and extend, not replace wholesale.</p>
+    <h2 class="label">The problem</h2>
+    <p>VON had two roles, admin and member, and enterprise customers were asking for more: who sees which accounts, who can change what, how a team shares its work. Classic permission screens are a grid of checkboxes that admins rarely understand. VON's whole product was a conversation with an agent, so the question was whether access could be set up the same way, without giving up the safety that access control needs.</p>
+    <figure class="cs-fig">
+      <img src="../assets/von/teams-list.jpg" alt="Teams list in the VON admin, with members and access summary per team" loading="lazy">
+      <figcaption>Teams as the place admins start, with access summarised in plain language.</figcaption>
+    </figure>
   </section>
 
   <section>
-    <h2 class="label">The Problem</h2>
-    <p>VON shipped with only two roles — admin and member — and no granular permissions, team-level access, or sharing model. As the customer base grew, that flat model stopped holding: enterprise buyers expected role-based access, license tiers, and control over who could see or act on what. The challenge was designing a full access model on top of a live product, without a rewrite and without disrupting customers already using it.</p>
+    <h2 class="label">Three decisions that shaped it</h2>
+    <ol class="cs-decisions">
+      <li><strong>The agent drafts, a person approves.</strong> The admin describes what they want in chat. The agent drafts the change in a panel beside the conversation, and nothing takes effect until the admin reviews and commits it.</li>
+      <li><strong>Three questions, kept separate.</strong> What can this person do, which data can they see, and what can they do to a specific record. Keeping role, data scope and object permissions apart made each one easy to explain and easy to change.</li>
+      <li><strong>Ask where the work is.</strong> Confirmations appear at the moment and in the place the admin is already looking, as cards in the conversation, instead of sending them off to a separate settings page.</li>
+    </ol>
+    <figure class="cs-fig">
+      <img src="../assets/von/chat-drafts-team.jpg" alt="Chat with the VON agent drafting a new team's access, with the draft shown in a side panel" loading="lazy">
+      <figcaption>The admin asks in plain language. The agent drafts the team and its access in the panel beside the chat.</figcaption>
+    </figure>
+    <figure class="cs-fig">
+      <img src="../assets/von/review-commit.jpg" alt="Review step showing a diff of permission changes before they are committed" loading="lazy">
+      <figcaption>Every change is shown as a diff and committed one team at a time.</figcaption>
+    </figure>
   </section>
 
   <section>
-    <h2 class="label">What I Owned</h2>
-    <ul class="cs-list">
-      <li>Roles and license tiers</li>
-      <li>Object-level and inherited permissions</li>
-      <li>Team-level access</li>
-      <li>Integration-level scoping</li>
-      <li>A unified sharing experience used across the app</li>
-    </ul>
+    <h2 class="label">Where it landed</h2>
+    <p>The model went through three rounds of prototypes, 26 scenarios in all, tested with the team as we went. Some early ideas were cut on purpose, such as an org-chart tree and a grants table as the main screen. The final model and flows went into VON's product spec and engineering plan.</p>
+    <figure class="cs-fig">
+      <img src="../assets/von/team-inspection.jpg" alt="Inspecting a team's access: members, data scope and permissions, read-only" loading="lazy">
+      <figcaption>Inspecting a team is read-only, and the panel mirrors what the agent says in chat.</figcaption>
+    </figure>
   </section>
 
-  <section>
-    <h2 class="label">Approach</h2>
-    <p>I benchmarked against Notion, Linear, Salesforce, Figma, and Slack to understand how mature products handle the same tradeoffs — hierarchy, inheritance, and where team-level access ends and object-level access begins — then designed within VON's existing live Storybook/Tailwind/shadcn system rather than in a Figma-only flow disconnected from the product. I worked directly with the founder/CEO and engineering leadership at a high production-fidelity bar, covering empty and error states, not just the happy path.</p>
-  </section>
-
-  <section>
-    <h2 class="label">Why It Matters</h2>
-    <p>VON is an AI-native product where agents and humans both act on customer data — which makes the access model the same trust boundary I care about generally, just from the human-permissions side rather than the agent-identity side I worked on at Scalekit. Getting that boundary right — who can see what, and how access is scoped and shared — is what let VON credibly sell into enterprise accounts.</p>
-  </section>
-
-  <section>
-    <h2 class="label">Tools</h2>
-    <p class="cs-tags">Figma · Storybook · Tailwind · shadcn/ui · Design Systems</p>
-  </section>
-
-  <section class="cs-nda">
-    <p>Specifics beyond what's here are under NDA — happy to walk through the details in a conversation.</p>
+  <section class="cs-cta">
+    <p>This is a short version. I'm happy to share the full case study or walk you through the prototype on a call. <a href="mailto:mabnuxr@gmail.com?subject=VON%20case%20study">Ask for the full project</a>.</p>
+    <p style="margin-top:0.6rem; font-size:13px;">Screens use sample data. No customer data is shown.</p>
   </section>
 
 </main>
