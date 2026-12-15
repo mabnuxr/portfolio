@@ -3,271 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VON: permissions you don't have to learn — Mihir Abnave</title>
+<title>Permissions you don't have to learn — VON · Mihir Abnave</title>
 <meta name="description" content="How I designed access control for VON, an AI agent for revenue teams: the agent drafts, a person approves.">
-<script>
-(function () {
-  try {
-    if (localStorage.getItem('theme') === 'light') {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  } catch (e) {}
-})();
-</script>
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg: #000000;
-    --surface: #0a0a0a;
-    --border: rgba(255,255,255,0.14);
-    --text: #eaeae6;
-    --muted: #88867f;
-    --mono: Menlo, Consolas, Monaco, 'Liberation Mono', monospace;
-  }
-
-  :root[data-theme="light"] {
-    --bg: #ffffff;
-    --surface: #f4f4f2;
-    --border: rgba(0,0,0,0.12);
-    --text: #131311;
-    --muted: #6b6a64;
-  }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--mono);
-    font-weight: 400;
-    line-height: 1.7;
-    font-size: 15px;
-    transition: background 0.25s ease, color 0.25s ease;
-  }
-
-  a { color: inherit; }
-
-  main {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  /* --- THEME TOGGLE --- */
-  .theme-toggle {
-    position: fixed;
-    top: 1.5rem;
-    right: 1.5rem;
-    z-index: 10;
-    background: none;
-    border: none;
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--muted);
-    cursor: pointer;
-    padding: 0;
-  }
-
-  .theme-toggle:hover { color: var(--text); }
-
-  /* --- BREADCRUMB --- */
-  .back-link {
-    display: inline-block;
-    margin: 4rem 0 2.5rem;
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 13px;
-  }
-
-  .back-link:hover { color: var(--text); }
-
-  /* --- SECTIONS --- */
-  section { padding: 2.25rem 0; border-top: 1px solid var(--border); }
-
-  .label {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 1.25rem;
-  }
-
-  section p, section .cs-list { max-width: 620px; color: var(--muted); }
-
-  /* --- CASE STUDY HEADER --- */
-  .cs-head { padding-bottom: 2.25rem; }
-
-  .cs-eyebrow {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 1rem;
-  }
-
-  .cs-title {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .cs-role { color: var(--muted); margin-top: 0.25rem; }
-
-  .cs-dek { color: var(--text); margin-top: 1rem; max-width: 560px; }
-
-  .cs-live-link {
-    display: inline-block;
-    margin-top: 1.25rem;
-    color: var(--text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    font-size: 14px;
-  }
-
-  .cs-live-link:hover { color: var(--muted); }
-
-  /* --- LIST --- */
-  .cs-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    font-size: 14px;
-  }
-
-  .cs-list li { padding-left: 1.1rem; position: relative; }
-  .cs-list li::before { content: "–"; position: absolute; left: 0; }
-
-  /* --- TAGS --- */
-  .cs-tags { color: var(--muted); font-size: 14px; }
-
-  /* --- NDA NOTE --- */
-  .cs-nda p { font-size: 13px; }
-
-  /* --- FOOTER --- */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 1.5rem 0 3rem;
-    display: flex;
-    justify-content: space-between;
-    color: var(--muted);
-    font-size: 13px;
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  /* --- RESPONSIVE --- */
-  @media (max-width: 640px) {
-    .theme-toggle { top: 1.1rem; right: 1.25rem; font-size: 11.5px; }
-    main, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .back-link { margin: 3.5rem 0 2rem; }
-    footer { flex-direction: column; gap: 0.4rem; }
-  }
-
-  /* --- FIGURES --- */
-  .cs-fig { margin: 1.75rem 0 0; }
-  .cs-fig img { width: 100%; display: block; border: 1px solid var(--border); border-radius: 4px; }
-  .cs-fig figcaption { color: var(--muted); font-size: 13px; margin-top: 0.6rem; max-width: 620px; }
-  .cs-decisions { list-style: none; counter-reset: d; display: flex; flex-direction: column; gap: 1.1rem; max-width: 620px; }
-  .cs-decisions li { counter-increment: d; padding-left: 2rem; position: relative; color: var(--muted); }
-  .cs-decisions li::before { content: "0" counter(d); position: absolute; left: 0; color: var(--text); font-size: 13px; top: 0.15rem; }
-  .cs-decisions strong { color: var(--text); font-weight: 700; }
-  .cs-facts { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-top: 1.25rem; font-size: 13px; color: var(--muted); }
-  .cs-facts b { color: var(--text); font-weight: 400; }
-  .cs-cta a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-  .cs-cta a:hover { color: var(--muted); }
-  .cs-type { border: 1px solid var(--border); border-radius: 4px; background: var(--surface); padding: 1.25rem; font-size: 13px; line-height: 1.7; color: var(--muted); margin-top: 1.75rem; }
-  .cs-type .k { color: var(--text); }
-</style>
+<meta property="og:title" content="Permissions you don't have to learn — VON · Mihir Abnave">
+<meta property="og:description" content="How I designed access control for VON, an AI agent for revenue teams: the agent drafts, a person approves.">
+<meta property="og:image" content="https://mabnuxr.github.io/portfolio/assets/von/chat-drafts-team.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-
-<button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Light</button>
-
-<main>
-
-  <a class="back-link" href="../index.html">← Back to home</a>
-
-  <header class="cs-head">
-    <div class="cs-eyebrow">Case study · glimpse</div>
-    <h1 class="cs-title">Permissions you don't have to learn</h1>
-    <p class="cs-role">VON · Contract product designer · May–June 2026</p>
-    <p class="cs-dek">VON is an AI agent for revenue teams. I designed how an admin decides who can see and do what, by talking to the agent instead of filling in a permissions matrix.</p>
-    <div class="cs-facts">
-      <span><b>Role</b> Sole designer on access control</span>
-      <span><b>Worked with</b> Head of Engineering, product, sales</span>
-      <span><b>Output</b> Model, 26 prototype scenarios, spec</span>
-    </div>
+<div class="wrap">
+  <header class="nav">
+    <a class="me" href="../index.html">Mihir Abnave</a>
+    <nav class="links"><a href="../index.html#work">Work</a><a href="../index.html#services">Services</a><a href="../index.html#contact">Contact</a></nav>
+    <span class="status">Available</span>
   </header>
 
-  <section>
-    <h2 class="label">The problem</h2>
-    <p>VON had two roles, admin and member, and enterprise customers were asking for more: who sees which accounts, who can change what, how a team shares its work. Classic permission screens are a grid of checkboxes that admins rarely understand. VON's whole product was a conversation with an agent, so the question was whether access could be set up the same way, without giving up the safety that access control needs.</p>
-    <figure class="cs-fig">
-      <img src="../assets/von/teams-list.jpg" alt="Teams list in the VON admin, with members and access summary per team" loading="lazy">
-      <figcaption>Teams as the place admins start, with access summarised in plain language.</figcaption>
-    </figure>
-  </section>
+  <div class="cs-head">
+    <a class="back" href="../index.html#work">← All work</a>
+    <h1 class="cs-title">Permissions you don't have to learn</h1>
+    <p class="cs-dek">VON is an AI agent for revenue teams. I designed how an admin decides who can see and do what by talking to the agent, instead of filling in a permissions matrix.</p>
+    <div class="facts">
+      <span><b>ROLE</b>Sole designer on access control</span>
+      <span><b>WHEN</b>May–June 2026, contract</span>
+      <span><b>WORKED WITH</b>Head of Engineering, product, sales</span>
+      <span><b>OUTPUT</b>Model, 26 prototype scenarios, spec</span>
+    </div>
+  </div>
 
-  <section>
-    <h2 class="label">Three decisions that shaped it</h2>
-    <ol class="cs-decisions">
-      <li><strong>The agent drafts, a person approves.</strong> The admin describes what they want in chat. The agent drafts the change in a panel beside the conversation, and nothing takes effect until the admin reviews and commits it.</li>
-      <li><strong>Three questions, kept separate.</strong> What can this person do, which data can they see, and what can they do to a specific record. Keeping role, data scope and object permissions apart made each one easy to explain and easy to change.</li>
-      <li><strong>Ask where the work is.</strong> Confirmations appear at the moment and in the place the admin is already looking, as cards in the conversation, instead of sending them off to a separate settings page.</li>
+  <figure class="fig"><div class="frame blue"><img src="../assets/von/chat-drafts-team.jpg" alt="Chat with the VON agent drafting a team and its access in a side panel"></div></figure>
+
+  <div class="cs-body">
+    <h2>The problem</h2>
+    <p>VON had two roles, admin and member, and enterprise customers were asking for more: who sees which accounts, who can change what, and how a team shares its work. Classic permission screens are grids of checkboxes that admins rarely understand.</p>
+    <p>VON's whole product was a conversation with an agent. So the question was whether access could be set up the same way, without giving up the safety that access control needs.</p>
+
+    <h2>Three decisions that shaped it</h2>
+    <ol class="decisions">
+      <li><strong>The agent drafts, a person approves.</strong>The admin describes what they want in chat. The agent drafts the change in a panel beside the conversation, and nothing takes effect until the admin reviews and commits it.</li>
+      <li><strong>Three questions, kept separate.</strong>What can this person do, which data can they see, and what can they do to a specific record? Keeping role, data scope and object permissions apart made each one easy to explain and easy to change.</li>
+      <li><strong>Ask where the work is.</strong>Confirmations appear at the moment and in the place the admin is already looking, as cards in the conversation, instead of on a separate settings page.</li>
     </ol>
-    <figure class="cs-fig">
-      <img src="../assets/von/chat-drafts-team.jpg" alt="Chat with the VON agent drafting a new team's access, with the draft shown in a side panel" loading="lazy">
-      <figcaption>The admin asks in plain language. The agent drafts the team and its access in the panel beside the chat.</figcaption>
-    </figure>
-    <figure class="cs-fig">
-      <img src="../assets/von/review-commit.jpg" alt="Review step showing a diff of permission changes before they are committed" loading="lazy">
-      <figcaption>Every change is shown as a diff and committed one team at a time.</figcaption>
-    </figure>
-  </section>
+  </div>
 
-  <section>
-    <h2 class="label">Where it landed</h2>
+  <figure class="fig"><div class="frame sand"><img src="../assets/von/review-commit.jpg" alt="Review step showing permission changes before they are committed" loading="lazy"></div><figcaption>Every change is shown as a diff and committed one team at a time.</figcaption></figure>
+
+  <div class="cs-body">
+    <h2>Where it landed</h2>
     <p>The model went through three rounds of prototypes, 26 scenarios in all, tested with the team as we went. Some early ideas were cut on purpose, such as an org-chart tree and a grants table as the main screen. The final model and flows went into VON's product spec and engineering plan.</p>
-    <figure class="cs-fig">
-      <img src="../assets/von/team-inspection.jpg" alt="Inspecting a team's access: members, data scope and permissions, read-only" loading="lazy">
-      <figcaption>Inspecting a team is read-only, and the panel mirrors what the agent says in chat.</figcaption>
-    </figure>
-  </section>
+  </div>
 
-  <section class="cs-cta">
-    <p>This is a short version. I'm happy to share the full case study or walk you through the prototype on a call. <a href="mailto:mabnuxr@gmail.com?subject=VON%20case%20study">Ask for the full project</a>.</p>
-    <p style="margin-top:0.6rem; font-size:13px;">Screens use sample data. No customer data is shown.</p>
-  </section>
+  <figure class="fig"><div class="frame blue"><img src="../assets/von/team-inspection.jpg" alt="Inspecting a team's access, read-only" loading="lazy"></div><figcaption>Inspecting a team is read-only, and the panel mirrors what the agent says in chat.</figcaption></figure>
 
-</main>
+  <div class="cta-box">
+    <p><strong>This is the short version.</strong>I'm happy to share the full case study or walk you through the prototype on a call.</p>
+    <a class="btn" href="mailto:mabnuxr@gmail.com?subject=VON%20case%20study">Ask for the full project</a>
+  </div>
+  <p class="note">Screens use sample data. No customer data is shown.</p>
 
+</div>
 <footer>
-  <p>© 2026 Mihir Abnave</p>
-  <p>Bengaluru, India</p>
+  <div class="wrap">
+    <span>© 2026 Mihir Abnave · Bengaluru, India</span>
+    <span><a class="textlink" href="mailto:mabnuxr@gmail.com">Email</a> · <a class="textlink" href="https://linkedin.com/in/mihirabn" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
 </footer>
-
-<script>
-const themeToggle = document.getElementById('themeToggle');
-const root = document.documentElement;
-
-function applyTheme(theme) {
-  if (theme === 'light') {
-    root.setAttribute('data-theme', 'light');
-    themeToggle.textContent = 'Dark';
-  } else {
-    root.removeAttribute('data-theme');
-    themeToggle.textContent = 'Light';
-  }
-}
-
-let savedTheme = null;
-try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
-applyTheme(savedTheme === 'light' ? 'light' : 'dark');
-
-themeToggle.addEventListener('click', () => {
-  const isLight = root.getAttribute('data-theme') === 'light';
-  const next = isLight ? 'dark' : 'light';
-  applyTheme(next);
-  try { localStorage.setItem('theme', next); } catch (e) {}
-});
-</script>
-
 </body>
 </html>
