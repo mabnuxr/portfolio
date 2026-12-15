@@ -3,632 +3,316 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mihir Abnave — Product designer for AI agents</title>
-<meta name="description" content="Mihir Abnave designs the trust layer between people and AI agents: identity, permissions and control. Independent product design, audits and fractional design leadership.">
-<meta property="og:title" content="Mihir Abnave — Product designer for AI agents">
-<meta property="og:description" content="I design the trust layer between people and AI agents. Taking on independent work: agent UX audits, design sprints and fractional design leadership.">
-<meta property="og:image" content="https://mabnuxr.github.io/portfolio/assets/von/team-inspection.jpg">
+<title>Mihir Abnave — Product designer for AI agents and developer tools</title>
+<meta name="description" content="Mihir Abnave designs how people stay in charge of AI agents: auth, permissions and developer workflows. Founding designer at Scalekit, agent-run permissions at VON.">
+<meta property="og:title" content="Mihir Abnave — Product designer for AI agents and developer tools">
+<meta property="og:description" content="Agents can do the work. I design how people stay in charge of it.">
+<meta property="og:image" content="https://mabnuxr.github.io/portfolio/assets/og.jpg">
 <meta property="og:type" content="website">
-<script>
-(function () {
-  try {
-    if (localStorage.getItem('theme') === 'light') {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  } catch (e) {}
-})();
-</script>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  /* --- HERO --- */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 64px 0 24px; }
+  .hero h1 { font-size: 58px; line-height: 1.03; letter-spacing: -0.035em; font-weight: 650; }
+  .hero h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: -0.01em; }
+  .hero > div { min-width: 0; }
+  .hero .sub { margin-top: 22px; font-size: 18px; color: var(--muted); max-width: 520px; }
+  .hero .ctas { display: flex; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
 
-  :root {
-    --bg: #000000;
-    --surface: #0a0a0a;
-    --border: rgba(255,255,255,0.14);
-    --text: #eaeae6;
-    --muted: #88867f;
-    --mono: Menlo, Consolas, Monaco, 'Liberation Mono', monospace;
-    --radius: 4px;
-  }
+  .try { margin-top: 18px; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { font: inherit; font-size: 13.5px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 7px 13px; cursor: pointer; transition: all .15s ease; }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
-  :root[data-theme="light"] {
-    --bg: #ffffff;
-    --surface: #f4f4f2;
-    --border: rgba(0,0,0,0.12);
-    --text: #131311;
-    --muted: #6b6a64;
-  }
+  .app { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 30px 80px rgba(20,20,20,.10); overflow: hidden; }
+  .app-h { display: flex; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--faint); font-family: var(--mono); }
+  .app-b { padding: 20px; min-height: 360px; display: flex; flex-direction: column; gap: 14px; }
+  .u { align-self: flex-end; background: var(--ink); color: #fff; border-radius: 16px 16px 4px 16px; padding: 10px 15px; max-width: 85%; font-size: 15px; }
+  .a { color: #333; font-size: 15px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .card-h { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  .tag { font-size: 11.5px; font-weight: 500; border-radius: 5px; padding: 2px 7px; background: #fff4d6; color: #8a6100; }
+  .tag.ok { background: #dff3e6; color: #137a3e; }
+  .tag.ro { background: #eef0f4; color: #4a5160; }
+  .diff { font-family: var(--mono); font-size: 13px; line-height: 1.85; overflow-x: auto; white-space: nowrap; }
+  .diff .p { color: var(--plus); } .diff .m { color: var(--minus); } .diff .n { color: var(--faint); }
+  .acts { display: flex; gap: 8px; margin-top: 14px; }
+  .bt { font: inherit; font-size: 13.5px; padding: 7px 13px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); cursor: pointer; }
+  .bt.k { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .bt:disabled { opacity: .45; cursor: default; }
+  .cap { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 12px; }
+  .fade { animation: fade .35s ease both; }
+  .fade.d1 { animation-delay: .35s; } .fade.d2 { animation-delay: .7s; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--mono);
-    font-weight: 400;
-    line-height: 1.7;
-    font-size: 15px;
-    transition: background 0.25s ease, color 0.25s ease;
-  }
+  /* --- WORK --- */
+  .project { display: block; text-decoration: none; margin-bottom: 72px; }
+  .project .frame { transition: transform .3s ease; }
+  .project:hover .frame { transform: translateY(-4px); }
+  .project .frame img { aspect-ratio: 16 / 8.6; object-fit: cover; object-position: top left; width: 100%; }
+  .p-meta { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; margin-top: 24px; align-items: start; }
+  .p-title { font-family: var(--serif); font-size: 38px; line-height: 1.05; letter-spacing: -0.015em; }
+  .p-co { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-bottom: 8px; }
+  .p-desc { color: var(--muted); }
+  .p-more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 500; }
+  .project:hover .p-more { color: var(--accent); }
+  .also { border-top: 1px solid var(--line); padding-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .also h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .also p { font-size: 14px; color: var(--muted); }
 
-  a { color: inherit; }
+  /* --- SERVICES --- */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .svc { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; }
+  .svc .when { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .svc h3 { font-size: 20px; font-weight: 600; margin: 10px 0 10px; letter-spacing: -0.01em; }
+  .svc p { font-size: 15px; color: var(--muted); }
+  .svc ul { list-style: none; margin-top: 16px; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+  .svc li::before { content: "→ "; color: var(--accent); }
 
-  main {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  /* --- THEME TOGGLE --- */
-  .theme-toggle {
-    position: fixed;
-    top: 1.5rem;
-    right: 1.5rem;
-    z-index: 10;
-    background: none;
-    border: none;
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--muted);
-    cursor: pointer;
-    padding: 0;
-  }
-
-  .theme-toggle:hover { color: var(--text); }
-
-  /* --- NAME LABEL --- */
-  .name-label {
-    position: fixed;
-    top: 1.5rem;
-    left: 1.5rem;
-    z-index: 10;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-
-  .name-label-default { display: block; transition: opacity 0.15s ease; }
-
-  .name-label-hover {
-    position: absolute;
-    top: 0;
-    left: 0;
-    opacity: 0;
-    transition: opacity 0.15s ease;
-  }
-
-  .name-label:hover .name-label-default { opacity: 0; }
-  .name-label:hover .name-label-hover { opacity: 1; }
-
-  /* --- SECTIONS --- */
-  section { padding: 3rem 0; }
-
-  section:first-of-type { padding-top: 4rem; }
-
-  .label {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 1.5rem;
-  }
-
-  /* --- INTRO --- */
-  .profile-photo {
-    display: block;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 2rem;
-  }
-
-  .intro-line { max-width: 560px; }
-
-  .intro-line + .intro-line { margin-top: 0.9rem; }
-
-  .intro-links { margin-top: 1.5rem; display: flex; gap: 1.25rem; flex-wrap: wrap; }
-  .intro-links a { text-decoration: underline; text-underline-offset: 3px; color: var(--text); }
-  .intro-links a:hover { color: var(--muted); }
-
-  /* --- EXPERIENCE ACCORDION --- */
-  .exp-list { display: flex; flex-direction: column; }
-
-  .exp-item { border-top: 1px solid var(--border); }
-  .exp-item:last-child { border-bottom: 1px solid var(--border); }
-
-  .exp-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-    width: 100%;
-    padding: 1.5rem 0;
-    background: none;
-    border: none;
-    color: inherit;
-    font-family: var(--mono);
-    font-size: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  .exp-header-main { flex: 1; }
-
-  .exp-title { font-weight: 700; color: var(--text); margin-bottom: 0.2rem; }
-
-  .exp-sub { color: var(--muted); }
-
-  .exp-header-end {
-    display: flex;
-    align-items: baseline;
-    gap: 0.9rem;
-    flex-shrink: 0;
-  }
-
-  .exp-date {
-    color: var(--muted);
-    white-space: nowrap;
-    font-size: 13px;
-  }
-
-  .exp-toggle {
-    display: inline-block;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1;
-    transition: transform 0.25s ease, color 0.2s ease;
-  }
-
-  .exp-item.is-open .exp-toggle { transform: rotate(45deg); }
-  .exp-header:hover .exp-toggle { color: var(--text); }
-
-  .exp-panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.25s ease;
-  }
-
-  .exp-item.is-open .exp-panel { grid-template-rows: 1fr; }
-
-  .exp-panel-inner { overflow: hidden; }
-
-  .exp-desc {
-    color: var(--muted);
-    font-size: 14px;
-    padding-bottom: 1.5rem;
-    max-width: 620px;
-  }
-
-  .exp-desc + .exp-desc { margin-top: 0.35rem; }
-
-  /* --- SELECTED WORK --- */
-  .work-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.75rem;
-  }
-
-  .work-hit {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .work-caption { margin-bottom: 0.9rem; color: var(--text); font-size: 14px; }
-  .work-caption .work-date { color: var(--muted); }
-
-  .work-tags {
-    margin-bottom: 1rem;
-    color: var(--muted);
-    font-size: 12px;
-  }
-
-  .work-image {
-    aspect-ratio: 16 / 10;
-    border-radius: var(--radius);
-    background: var(--surface);
-    overflow: hidden;
-  }
-
-  .work-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    filter: grayscale(1) contrast(1.05);
-    transition: transform 0.175s ease, filter 0.175s ease;
-  }
-
-  .work-hit:hover .work-image img {
-    transform: scale(1.02);
-    filter: grayscale(1) contrast(1.05) brightness(1.12);
-  }
-
-  .work-cta {
-    display: inline-block;
-    margin-top: 1rem;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    font-size: 14px;
-    transition: color 0.175s ease;
-  }
-
-  .work-hit:hover .work-cta { color: var(--muted); }
+  /* --- EXPERIENCE --- */
+  .exp { border-top: 1px solid var(--line); }
+  .exp-row { display: grid; grid-template-columns: 220px 1fr 140px; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .exp-row b { font-weight: 600; }
+  .exp-row .r { color: var(--muted); font-size: 15px; }
+  .exp-row .r span { color: var(--faint); }
+  .exp-row .y { font-family: var(--mono); font-size: 12.5px; color: var(--faint); text-align: right; }
+  .edu { margin-top: 18px; font-size: 14px; color: var(--muted); }
 
   /* --- CONTACT --- */
-  #contact p { max-width: 560px; color: var(--muted); }
-  #contact a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-  #contact a:hover { color: var(--muted); }
+  .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .door { border-radius: 16px; padding: 32px; background: var(--ink); color: #f0efe9; }
+  .door.light { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+  .door h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.05; margin-bottom: 12px; }
+  .door p { opacity: .75; max-width: 420px; }
+  .door .btn { margin-top: 22px; background: #f0efe9; color: var(--ink); }
+  .door.light .btn { background: var(--ink); color: #f0efe9; }
 
-  /* --- FOOTER --- */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 1.5rem 0 3rem;
-    display: flex;
-    justify-content: space-between;
-    color: var(--muted);
-    font-size: 13px;
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; }
+    .hero h1 { font-size: 44px; }
+    .p-meta, .also, .services, .doors { grid-template-columns: 1fr; gap: 16px; }
+    .exp-row { grid-template-columns: 1fr; gap: 2px; }
+    .exp-row .y { text-align: left; }
   }
-
-  /* --- REVEAL --- */
-  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  /* --- RESPONSIVE --- */
-  @media (max-width: 640px) {
-    .theme-toggle { top: 1.1rem; right: 1.25rem; font-size: 11.5px; }
-    .name-label { top: 1.1rem; left: 1.25rem; font-size: 10.5px; }
-    main { padding: 0 1.25rem; }
-    section:first-of-type { padding-top: 3.5rem; }
-    .exp-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-    .exp-header-end { align-self: flex-start; }
-    .work-list { grid-template-columns: 1fr; gap: 2.5rem; }
-    footer { flex-direction: column; gap: 0.4rem; }
-  }
-
-  /* --- HERO --- */
-  .hero-line { font-size: 19px; line-height: 1.55; color: var(--text); max-width: 620px; }
-  .hero-line + .intro-line { margin-top: 1.25rem; }
-  .intro-line.muted { color: var(--muted); }
-  .status {
-    display: inline-flex; align-items: center; gap: 0.55rem;
-    margin-bottom: 1.75rem; font-size: 13px; color: var(--muted);
-  }
-  .status::before {
-    content: ""; width: 7px; height: 7px; border-radius: 50%;
-    background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,0.18);
-  }
-  .section-note { color: var(--muted); margin: -0.75rem 0 1.5rem; max-width: 560px; font-size: 14px; }
-
-  /* --- WORK: colour on hover, typographic card for Scalekit --- */
-  .work-image.screen img { object-position: top left; }
-  .work-hit:hover .work-image.screen img { filter: none; }
-  .work-image.type {
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 1.25rem; border: 1px solid var(--border);
-    font-size: 12.5px; line-height: 1.65; color: var(--muted);
-  }
-  .work-image.type .k { color: var(--text); }
-  .work-image.type .c { opacity: 0.6; }
-
-  /* --- OFFER --- */
-  .offer-list { display: flex; flex-direction: column; }
-  .offer { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--border); }
-  .offer:last-child { border-bottom: 1px solid var(--border); }
-  .offer-name { font-weight: 700; }
-  .offer-meta { color: var(--muted); font-size: 13px; }
-  .offer-desc { color: var(--muted); font-size: 14px; }
-
-  /* --- DOORS --- */
-  .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-  .door { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; background: var(--surface); }
-  .door h3 { font-size: 15px; margin-bottom: 0.6rem; }
-  .door p { color: var(--muted); font-size: 14px; }
-  .door a { display: inline-block; margin-top: 0.9rem; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
-  .door a:hover { color: var(--muted); }
-
-  @media (max-width: 640px) {
-    .hero-line { font-size: 17px; }
-    .offer { grid-template-columns: 1fr; gap: 0.35rem; }
-    .doors { grid-template-columns: 1fr; }
+  @media (max-width: 760px) {
+    .hero h1 { font-size: 38px; }
+    .app-b { min-height: 330px; padding: 16px; }
+    .diff { font-size: 11.5px; }
+    .p-title { font-size: 30px; }
+    .door { padding: 24px; }
   }
 </style>
 </head>
 <body>
 
-<div class="name-label">
-  <span class="name-label-default">Mihir Abnave</span>
-  <span class="name-label-hover">Hey there!</span>
-</div>
-<button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Light</button>
-
-<main>
+<div class="wrap">
+  <header class="nav">
+    <a class="me" href="#">Mihir Abnave</a>
+    <nav class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+    <span class="status">Available</span>
+  </header>
 
   <!-- HERO -->
-  <section id="home">
-    <img class="profile-photo" src="profile.jpg" alt="Mihir Abnave" width="100" height="100">
-    <p class="status">Available for new work</p>
-    <p class="hero-line">I design the trust layer between people and AI agents: who an agent is, what it's allowed to do, and how a person stays in control.</p>
-    <p class="intro-line muted">I'm Mihir, a product designer in Bengaluru with ten years across startups and enterprise. Most recently I was founding designer at Scalekit, building auth for AI agents, and then designed permissions for VON, an AI agent for revenue teams.</p>
-    <div class="intro-links">
-      <a href="#offer">Work with me</a>
-      <a href="#contact">Hiring a design lead?</a>
-      <a href="https://linkedin.com/in/mihirabn" target="_blank" rel="noopener">LinkedIn ↗</a>
+  <div class="hero">
+    <div>
+      <h1>Agents can do the work. I design how people stay <em>in charge</em> of it.</h1>
+      <p class="sub">Product designer for AI agents and developer tools, with ten years of experience. I was founding designer at Scalekit, building auth for AI agents, and then designed agent-run permissions at VON.</p>
+      <div class="ctas">
+        <a class="btn" href="#work">See the work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="app" aria-live="polite">
+        <div class="app-h"><span>agent · workspace admin</span><span id="appState">draft</span></div>
+        <div class="app-b" id="appBody"></div>
+      </div>
+      <p class="try">Try a request. It's a working sketch of the pattern from my VON work, with sample data.</p>
+      <div class="chips" id="chips">
+        <button class="chip" data-i="0" aria-pressed="true">Give Sales read access to EMEA</button>
+        <button class="chip" data-i="1" aria-pressed="false">Let the support bot send email</button>
+        <button class="chip" data-i="2" aria-pressed="false">Who can see Q4 pipeline?</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work">
+    <p class="kicker">SELECTED WORK</p>
+    <h2 class="h2 reveal">Trust, access and control, <i>designed</i>.</h2>
+
+    <a class="project reveal" href="work/von.html">
+      <div class="frame blue"><img src="assets/von/chat-drafts-team.jpg" alt="VON: the admin chats with the agent, which drafts a team and its access in a panel beside the chat" loading="lazy"></div>
+      <div class="p-meta">
+        <div><p class="p-co">VON · AI agent for revenue teams · 2026</p><h3 class="p-title">Permissions you set up by talking to the agent</h3></div>
+        <div><p class="p-desc">Admins describe access in plain language, the agent drafts it, and nothing changes until a person approves the diff. The work covered the model, 26 prototype scenarios and the spec engineering built from.</p><span class="p-more">Read the short version →</span></div>
+      </div>
+    </a>
+
+    <a class="project reveal" href="work/scalekit.html">
+      <div class="frame green"><img src="assets/scalekit/connection-tools.jpg" alt="Scalekit dashboard: a Gmail connection showing the tools an agent can call" loading="lazy"></div>
+      <div class="p-meta">
+        <div><p class="p-co">Scalekit · Auth for AI agents · 2024–2026</p><h3 class="p-title">Making agent auth legible, as founding designer</h3></div>
+        <div><p class="p-desc">SSO, provisioning and agent connections that make it clear who is acting, for whom, and with what access. I also built the design system behind every screen.</p><span class="p-more">Read the short version →</span></div>
+      </div>
+    </a>
+
+    <div class="also reveal">
+      <div><h4>Leena AI · 2021–23</h4><p>Led a team of 6 designers and a design system across three 0→1 products, including a generative AI document product.</p></div>
+      <div><h4>BetterPlace · 2023</h4><p>Role-based access for frontline and gig workforce tools, which was my first deep dive into permissions.</p></div>
+      <div><h4>Wayfair, COUNTRY Financial · US</h4><p>Customer and agent tooling, AR product discovery, and enterprise UX research.</p></div>
     </div>
   </section>
 
-  <!-- SELECTED WORK -->
-  <section id="work" class="reveal">
-    <h2 class="label">Selected work</h2>
-
-    <div class="work-list">
-      <div class="work-column">
-        <a class="work-hit" href="work/von.html">
-          <p class="work-caption"><span class="work-date">2026 —</span> VON. Permissions for an AI agent, set up by talking to it.</p>
-        </a>
-        <p class="work-tags">Access control · Conversational UX · Prototyping</p>
-        <a class="work-hit" href="work/von.html">
-          <div class="work-image screen"><img src="assets/von/team-inspection.jpg" alt="VON prototype: chat with the agent beside a team's permissions panel" loading="lazy"></div>
-          <span class="work-cta">See the glimpse →</span>
-        </a>
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="kicker">WORK WITH ME</p>
+    <h2 class="h2 reveal">For teams shipping <i>agents</i> into real products.</h2>
+    <div class="services reveal">
+      <div class="svc">
+        <span class="when">1–2 weeks · fixed fee</span>
+        <h3>Agent UX audit</h3>
+        <p>A close review of how your product sets up agents, asks for access, shows what the agent did and lets people undo it.</p>
+        <ul><li>Prioritised list of fixes</li><li>Sketches for the biggest ones</li></ul>
       </div>
-
-      <div class="work-column">
-        <a class="work-hit" href="work/scalekit.html">
-          <p class="work-caption"><span class="work-date">2024 —</span> Scalekit. Founding designer for auth infrastructure built for AI agents.</p>
-        </a>
-        <p class="work-tags">SSO · SCIM · Agent auth · Design system</p>
-        <a class="work-hit" href="work/scalekit.html">
-          <!-- Swap for a real product screen when ready: <div class="work-image screen"><img src="assets/scalekit/....jpg" alt="..."></div> -->
-          <div class="work-image type" aria-hidden="true">
-            <span class="c"># who is acting, and with what access?</span>
-            <span><span class="k">agent</span>    support-bot@acme</span>
-            <span><span class="k">on behalf</span> priya@acme.com</span>
-            <span><span class="k">scopes</span>   calendar.read  crm.write</span>
-            <span><span class="k">expires</span>  in 59 min</span>
-          </div>
-          <span class="work-cta">See the glimpse →</span>
-        </a>
+      <div class="svc">
+        <span class="when">4–6 weeks</span>
+        <h3>Design sprint</h3>
+        <p>One hard problem, such as permissions, onboarding or agent setup, taken from a blank page to a tested prototype.</p>
+        <ul><li>Working prototype</li><li>Spec your engineers can build from</li></ul>
       </div>
-    </div>
-  </section>
-
-  <!-- OFFER -->
-  <section id="offer" class="reveal">
-    <h2 class="label">Work with me</h2>
-    <p class="section-note">For teams shipping AI agents into products where trust, access and control matter.</p>
-    <div class="offer-list">
-      <div class="offer">
-        <div><p class="offer-name">Agent UX audit</p><p class="offer-meta">1–2 weeks · fixed fee</p></div>
-        <p class="offer-desc">A close review of how your product sets up agents, asks for access, shows what the agent did and lets people undo it. You get a prioritised list of fixes and sketches for the biggest ones.</p>
-      </div>
-      <div class="offer">
-        <div><p class="offer-name">Design sprint</p><p class="offer-meta">4–6 weeks</p></div>
-        <p class="offer-desc">One hard problem, such as permissions, onboarding or agent setup, taken from a blank page to a tested prototype and a spec your engineers can build from.</p>
-      </div>
-      <div class="offer">
-        <div><p class="offer-name">Fractional design lead</p><p class="offer-meta">2–3 days a week</p></div>
-        <p class="offer-desc">Design ownership for an early team that needs senior judgment before it needs a full-time hire: product direction, the design system and the hands-on work.</p>
+      <div class="svc">
+        <span class="when">2–3 days a week</span>
+        <h3>Fractional design lead</h3>
+        <p>Senior design ownership for an early team that isn't ready for a full-time hire.</p>
+        <ul><li>Product direction and design system</li><li>Hands-on design, not just reviews</li></ul>
       </div>
     </div>
   </section>
 
   <!-- EXPERIENCE -->
-  <section id="experience" class="reveal">
-    <h2 class="label">Experience</h2>
-    <p class="section-note">Ten years, from HCI research in the US to founding designer in Bengaluru.</p>
-    <div class="exp-list">
-
-      <div class="exp-item">
-        <button class="exp-header" aria-expanded="false">
-          <span class="exp-header-main">
-            <span class="exp-title">Scalekit</span>
-            <span class="exp-sub">Founding Designer · Bengaluru, India</span>
-          </span>
-          <span class="exp-header-end">
-            <span class="exp-date">Jan 2024 – May 2026</span>
-            <span class="exp-toggle" aria-hidden="true">+</span>
-          </span>
-        </button>
-        <div class="exp-panel">
-          <div class="exp-panel-inner">
-            <p class="exp-desc">Sole design owner across the developer platform — SSO, SCIM, and OAuth 2.0 token interfaces for AI agent auth.</p>
-            <p class="exp-desc">Built and own the Figma component library used across every product surface.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <button class="exp-header" aria-expanded="false">
-          <span class="exp-header-main">
-            <span class="exp-title">VON (Rattle Software)</span>
-            <span class="exp-sub">Contract Product Designer · Remote</span>
-          </span>
-          <span class="exp-header-end">
-            <span class="exp-date">May – Jun 2026</span>
-            <span class="exp-toggle" aria-hidden="true">+</span>
-          </span>
-        </button>
-        <div class="exp-panel">
-          <div class="exp-panel-inner">
-            <p class="exp-desc">Designed the permissions model for VON, an AI agent for revenue teams: roles, data scope and sharing, set up through conversation with the agent.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <button class="exp-header" aria-expanded="false">
-          <span class="exp-header-main">
-            <span class="exp-title">BetterPlace</span>
-            <span class="exp-sub">Principal Product Designer · Bengaluru, India</span>
-          </span>
-          <span class="exp-header-end">
-            <span class="exp-date">May – Dec 2023</span>
-            <span class="exp-toggle" aria-hidden="true">+</span>
-          </span>
-        </button>
-        <div class="exp-panel">
-          <div class="exp-panel-inner">
-            <p class="exp-desc">Designed frontline workforce management tooling — attendance, payroll, and gig worker RBAC.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <button class="exp-header" aria-expanded="false">
-          <span class="exp-header-main">
-            <span class="exp-title">Leena AI</span>
-            <span class="exp-sub">Principal / Lead Product Designer · Remote</span>
-          </span>
-          <span class="exp-header-end">
-            <span class="exp-date">Mar 2021 – Feb 2023</span>
-            <span class="exp-toggle" aria-hidden="true">+</span>
-          </span>
-        </button>
-        <div class="exp-panel">
-          <div class="exp-panel-inner">
-            <p class="exp-desc">Built a design system and led a team of 6 across three 0→1 product lines, including a generative-AI document product.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <button class="exp-header" aria-expanded="false">
-          <span class="exp-header-main">
-            <span class="exp-title">COUNTRY Financial</span>
-            <span class="exp-sub">Senior UX Researcher · Atlanta, US</span>
-          </span>
-          <span class="exp-header-end">
-            <span class="exp-date">Mar 2018 – Aug 2020</span>
-            <span class="exp-toggle" aria-hidden="true">+</span>
-          </span>
-        </button>
-        <div class="exp-panel">
-          <div class="exp-panel-inner">
-            <p class="exp-desc">Led research and usability testing to optimise enterprise insurance policy-writing workflows.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <button class="exp-header" aria-expanded="false">
-          <span class="exp-header-main">
-            <span class="exp-title">Wayfair</span>
-            <span class="exp-sub">Product Designer · Boston, US</span>
-          </span>
-          <span class="exp-header-end">
-            <span class="exp-date">Jul 2017 – Jun 2018</span>
-            <span class="exp-toggle" aria-hidden="true">+</span>
-          </span>
-        </button>
-        <div class="exp-panel">
-          <div class="exp-panel-inner">
-            <p class="exp-desc">Designed customer and agent-facing call/chat tooling; pioneered AR-based product discovery.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <button class="exp-header" aria-expanded="false">
-          <span class="exp-header-main">
-            <span class="exp-title">Prysm Inc.</span>
-            <span class="exp-sub">UX Specialist · Indianapolis, US</span>
-          </span>
-          <span class="exp-header-end">
-            <span class="exp-date">Jul 2016 – Jul 2017</span>
-            <span class="exp-toggle" aria-hidden="true">+</span>
-          </span>
-        </button>
-        <div class="exp-panel">
-          <div class="exp-panel-inner">
-            <p class="exp-desc">Led research and usability testing for large-screen collaborative display products.</p>
-          </div>
-        </div>
-      </div>
-
+  <section id="experience">
+    <p class="kicker">EXPERIENCE</p>
+    <h2 class="h2 reveal">Ten years, <i>startups to enterprise</i>.</h2>
+    <div class="exp reveal">
+      <div class="exp-row"><b>VON</b><span class="r">Contract product designer <span>· access control for an AI agent</span></span><span class="y">2026</span></div>
+      <div class="exp-row"><b>Scalekit</b><span class="r">Founding designer <span>· auth for B2B apps and AI agents</span></span><span class="y">2024 – 2026</span></div>
+      <div class="exp-row"><b>BetterPlace</b><span class="r">Principal product designer <span>· workforce tools and RBAC</span></span><span class="y">2023</span></div>
+      <div class="exp-row"><b>Leena AI</b><span class="r">Principal / lead product designer <span>· led 6 designers, GenAI</span></span><span class="y">2021 – 2023</span></div>
+      <div class="exp-row"><b>COUNTRY Financial</b><span class="r">Senior UX researcher <span>· Atlanta, US</span></span><span class="y">2018 – 2020</span></div>
+      <div class="exp-row"><b>Wayfair</b><span class="r">Product designer <span>· Boston, US</span></span><span class="y">2017 – 2018</span></div>
+      <div class="exp-row"><b>Prysm</b><span class="r">UX specialist <span>· Indianapolis, US</span></span><span class="y">2016 – 2017</span></div>
     </div>
+    <p class="edu">MS in Human-Computer Interaction, Indiana University · BE in Computer Engineering</p>
   </section>
-
 
   <!-- CONTACT -->
-  <section id="contact" class="reveal">
-    <h2 class="label">Get in touch</h2>
-    <div class="doors">
+  <section id="contact">
+    <p class="kicker">CONTACT</p>
+    <h2 class="h2 reveal">Two ways <i>in</i>.</h2>
+    <div class="doors reveal">
       <div class="door">
         <h3>Have a project?</h3>
-        <p>Send a couple of lines about your product and what feels stuck.</p>
-        <a href="mailto:mabnuxr@gmail.com?subject=Project%20enquiry">Email me</a>
+        <p>Send a couple of lines about your product and what feels stuck. An audit is a low-risk way to start.</p>
+        <a class="btn" href="mailto:mabnuxr@gmail.com?subject=Project%20enquiry">Email me</a>
       </div>
-      <div class="door">
+      <div class="door light">
         <h3>Hiring a design lead?</h3>
-        <p>I'm also open to senior and Head of Design roles at AI-native teams. Happy to share my résumé and walk through detailed case studies.</p>
-        <a href="mailto:mabnuxr@gmail.com?subject=Design%20lead%20role">Ask for my résumé</a>
+        <p>I'm open to senior and Head of Design roles at AI-native and developer-tools teams, remote or Bengaluru. I'm happy to share my résumé and the full case studies.</p>
+        <a class="btn" href="mailto:mabnuxr@gmail.com?subject=Design%20role">Ask for my résumé</a>
       </div>
     </div>
   </section>
-
-</main>
+</div>
 
 <footer>
-  <div style="max-width:760px; margin:0 auto; width:100%; display:flex; justify-content:space-between; padding:0 1.5rem;">
-    <p>© 2026 Mihir Abnave · <a href="https://linkedin.com/in/mihirabn" target="_blank" rel="noopener">LinkedIn</a></p>
-    <p>Bengaluru, India</p>
+  <div class="wrap">
+    <span>© 2026 Mihir Abnave · Bengaluru, India</span>
+    <span><a class="textlink" href="mailto:mabnuxr@gmail.com">Email</a> · <a class="textlink" href="https://linkedin.com/in/mihirabn" target="_blank" rel="noopener">LinkedIn</a></span>
   </div>
 </footer>
 
 <script>
-// Theme toggle
-const themeToggle = document.getElementById('themeToggle');
-const root = document.documentElement;
+const scenes = [
+  {
+    ask: 'Give the Sales team read access to EMEA accounts',
+    reply: "Here's what that changes. Nothing applies until you approve it.",
+    title: 'Sales team · access', tag: 'needs approval',
+    diff: [['p','+ data scope   accounts where region = EMEA'], ['p','+ permission   read'], ['m','− data scope   own accounts only'], ['n','  affects      12 people']],
+    approve: true
+  },
+  {
+    ask: 'Let the support bot send email to customers',
+    reply: "I can do that with limits. It will send as support@, never as a person.",
+    title: 'support-bot · new tool access', tag: 'needs approval',
+    diff: [['p','+ tool         gmail.send_email'], ['p','+ sends as     support@acme.com'], ['p','+ only when    ticket is open'], ['n','  expires      in 90 days']],
+    approve: true
+  },
+  {
+    ask: 'Who can see the Q4 pipeline?',
+    reply: "Three groups. This is read-only, so nothing will change.",
+    title: 'Q4 pipeline · who has access', tag: 'read-only', ro: true,
+    diff: [['n','Sales leadership   4 people   all deals'], ['n','Account execs     18 people   own deals'], ['n','Finance            3 people   read'], ['n','via Salesforce role hierarchy']],
+    approve: false
+  }
+];
 
-function applyTheme(theme) {
-  if (theme === 'light') {
-    root.setAttribute('data-theme', 'light');
-    themeToggle.textContent = 'Dark';
-  } else {
-    root.removeAttribute('data-theme');
-    themeToggle.textContent = 'Light';
+const body = document.getElementById('appBody');
+const state = document.getElementById('appState');
+const chips = [...document.querySelectorAll('.chip')];
+let current = 0, timer = null, touched = false;
+
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function render(i) {
+  const s = scenes[i];
+  current = i;
+  chips.forEach((c, k) => c.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+  state.textContent = s.ro ? 'read-only' : 'draft';
+  body.innerHTML =
+    '<div class="u fade">' + esc(s.ask) + '</div>' +
+    '<div class="a fade d1">' + esc(s.reply) + '</div>' +
+    '<div class="card fade d2"><div class="card-h"><span>' + esc(s.title) + '</span><span class="tag' + (s.ro ? ' ro' : '') + '" id="tag">' + s.tag + '</span></div>' +
+    '<div class="diff">' + s.diff.map(([c, t]) => '<div class="' + c + '">' + esc(t).replace(/ /g, '&nbsp;') + '</div>').join('') + '</div>' +
+    (s.approve
+      ? '<div class="acts"><button class="bt k" id="approve">Approve</button><button class="bt" id="edit">Edit</button><button class="bt" id="cancel">Cancel</button></div>'
+      : '<div class="acts"><button class="bt" disabled>Open in settings</button></div>') +
+    '</div>';
+  const ap = document.getElementById('approve');
+  if (ap) {
+    ap.onclick = () => {
+      stop();
+      const tag = document.getElementById('tag');
+      tag.textContent = 'approved · applied'; tag.className = 'tag ok';
+      state.textContent = 'applied';
+      body.querySelectorAll('.bt').forEach(b => b.disabled = true);
+    };
+    document.getElementById('cancel').onclick = () => {
+      stop();
+      const tag = document.getElementById('tag');
+      tag.textContent = 'discarded'; tag.className = 'tag ro';
+      state.textContent = 'nothing changed';
+      body.querySelectorAll('.bt').forEach(b => b.disabled = true);
+    };
+    document.getElementById('edit').onclick = () => { stop(); body.querySelector('.a').textContent = 'Sure. Tell me what to change and I will redraft it.'; };
   }
 }
 
-let savedTheme = null;
-try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
-applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+function stop() { touched = true; clearInterval(timer); }
+chips.forEach(c => c.addEventListener('click', () => { stop(); render(+c.dataset.i); }));
+render(0);
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  timer = setInterval(() => { if (!touched) render((current + 1) % scenes.length); }, 7000);
+}
 
-themeToggle.addEventListener('click', () => {
-  const isLight = root.getAttribute('data-theme') === 'light';
-  const next = isLight ? 'dark' : 'light';
-  applyTheme(next);
-  try { localStorage.setItem('theme', next); } catch (e) {}
-});
-
-// Experience accordion — one open at a time
-document.querySelectorAll('.exp-header').forEach(header => {
-  header.addEventListener('click', () => {
-    const item = header.closest('.exp-item');
-    const wasOpen = item.classList.contains('is-open');
-
-    document.querySelectorAll('.exp-item.is-open').forEach(open => {
-      open.classList.remove('is-open');
-      open.querySelector('.exp-header').setAttribute('aria-expanded', 'false');
-    });
-
-    if (!wasOpen) {
-      item.classList.add('is-open');
-      header.setAttribute('aria-expanded', 'true');
-    }
-  });
-});
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
-
 </body>
 </html>
